@@ -9,6 +9,9 @@ export interface NomlyiImageAsset {
   credit: string;
 }
 
+const withBase = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+
 function realImg(
   id: string,
   stem: string,
@@ -19,8 +22,8 @@ function realImg(
 ): NomlyiImageAsset {
   return {
     id,
-    src: `/src/assets/images/real/${stem}.webp`,
-    srcSet: `/src/assets/images/real/${stem}-800w.webp 800w, /src/assets/images/real/${stem}.webp ${width}w`,
+    src: withBase(`/src/assets/images/real/${stem}.webp`),
+    srcSet: `${withBase(`/src/assets/images/real/${stem}-800w.webp`)} 800w, ${withBase(`/src/assets/images/real/${stem}.webp`)} ${width}w`,
     width,
     height,
     alt,
@@ -31,8 +34,8 @@ function realImg(
 
 export const NOMLYI_VIDEOS = {
   heroHillsLoop: {
-    src: '/videos/himalayan_first_light.mp4',
-    poster: '/src/assets/images/real/hero.webp',
+    src: withBase('/videos/himalayan_first_light.mp4'),
+    poster: withBase('/src/assets/images/real/hero.webp'),
     label: 'Slow morning light drifting across the Dhauladhar foothills above Dharamshala',
   },
 } as const;

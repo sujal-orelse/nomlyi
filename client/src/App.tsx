@@ -117,7 +117,7 @@ function AppShell() {
     const origin = window.location.origin;
     const cleanPath = location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/, '');
     const canonicalUrl = `${origin}${cleanPath}`;
-    const shareImage = `${origin}/src/assets/images/himalayan_first_light_hills_1796975946687.webp`;
+    const shareImage = `${origin}${import.meta.env.BASE_URL}src/assets/images/himalayan_first_light_hills_1796975946687.webp`;
 
     document.title = title;
     updateCanonical(canonicalUrl);
@@ -180,7 +180,7 @@ function AppShell() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
       <UIProvider>
         <AppShell />
       </UIProvider>

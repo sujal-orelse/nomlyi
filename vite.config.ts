@@ -5,7 +5,12 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  // GitHub Pages project sites need /<repo>/; local/dev and custom domains use /
+  const rawBase = process.env.BASE_PATH || '/';
+  const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
   return {
+    base,
     root: path.resolve(__dirname, 'client'),
     publicDir: path.resolve(__dirname, 'client/public'),
     build: {
@@ -50,7 +55,7 @@ export default defineConfig(() => {
               as: 'font',
               type: 'font/woff2',
               crossorigin: 'anonymous',
-              href: `/${fileName}`,
+              href: `${base}${fileName}`,
             },
             injectTo: 'head' as const,
           }));
