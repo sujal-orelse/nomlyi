@@ -1,0 +1,6 @@
+{
+  "name": "Nomlyi - Intentional Living",
+  "description": "Coliving stays, coworking, cafés, wellness, sabbaticals and team offsites in the Dharamshala hills of Himachal Pradesh. Stay. Work. Unwind. Belong.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,621 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Fallback Font Metrics — prevents CLS when Instrument Serif & Inter Tight swap
+   ========================================================================== */
+@font-face {
+  font-family: "Instrument Serif Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 84%;
+  ascent-override: 102%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Tight Fallback";
+  src:
+    local("SF Pro Text"),
+    local("Segoe UI Variable"),
+    local("Segoe UI"),
+    local("Roboto"),
+    local("Helvetica Neue"),
+    local("Arial");
+  size-adjust: 95%;
+  ascent-override: 97%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* ==========================================================================
+   Self-hosted Inter Tight Variable (Latin subset only — optimal bundle weight)
+   ========================================================================== */
+@font-face {
+  font-family: "Inter Tight Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter Tight Variable";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter-tight/files/inter-tight-latin-wght-italic.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ==========================================================================
+   Nomlyi "Alpenglow" Theme Tokens
+   ========================================================================== */
+:root {
+  /* Core Alpenglow palette */
+  --predawn: #0b1b3f;
+  --twilight: #2b4a8f;
+  --coral: #ff7a3d;
+  --coral-hover: #ea662a;
+  --coral-ink: #b5400b; /* >= 5.1:1 WCAG AA contrast on #F5F8FC & #FFFFFF */
+  --coral-on: #1a0f08;  /* >= 7.1:1 WCAG AA dark text on coral buttons */
+  --gold: #ffd7a0;      /* Italic highlight on predawn / twilight backgrounds only */
+  --ember: #ff9a6b;
+  --snow: #f5f8fc;
+  --paper: #ffffff;
+  --haze: #d9e3f2;
+  --ink: #0b1b3f;
+
+  /* Layered navy-tinted depth tokens (never flat grey) */
+  --shadow-sm:
+    0 1px 2px rgba(11, 27, 63, 0.06),
+    0 2px 6px rgba(11, 27, 63, 0.05);
+  --shadow-md:
+    0 2px 4px rgba(11, 27, 63, 0.05),
+    0 12px 24px -6px rgba(11, 27, 63, 0.14);
+  --shadow-lg:
+    0 4px 8px rgba(11, 27, 63, 0.06),
+    0 24px 48px -12px rgba(11, 27, 63, 0.26);
+  --shadow-glow: 0 18px 50px -18px rgba(255, 122, 61, 0.55);
+
+  /* Frosted glass & structural radii */
+  --glass-bg: rgba(255, 255, 255, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.32);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+
+  /* Motion rhythm defaults (exponential ease-out) */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Sky-arc default CSS custom properties (static daylight fallback) */
+  --sky-top: #f5f8fc;
+  --sky-mid: #f5f8fc;
+  --sky-bottom: #f5f8fc;
+  --sky-star-alpha: 0;
+}
+
+@theme inline {
+  --font-display: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --font-sans:
+    "Inter Tight Variable", "Inter Tight Fallback", system-ui, -apple-system, sans-serif;
+
+  /* Primary Alpenglow Tailwind tokens */
+  --color-predawn: var(--predawn);
+  --color-twilight: var(--twilight);
+  --color-coral: var(--coral);
+  --color-coral-hover: var(--coral-hover);
+  --color-coral-ink: var(--coral-ink);
+  --color-coral-on: var(--coral-on);
+  --color-gold: var(--gold);
+  --color-ember: var(--ember);
+  --color-snow: var(--snow);
+  --color-paper: var(--paper);
+  --color-haze: var(--haze);
+  --color-ink: var(--ink);
+
+  /* Shadows & Radii */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-glow: var(--shadow-glow);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-pill: var(--radius-pill);
+}
+
+/* ==========================================================================
+   Base Document & Typography
+   ========================================================================== */
+@layer base {
+  html {
+    background-color: var(--snow);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: auto; /* Lenis manages smooth scrolling */
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: transparent;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem; /* 17px body baseline */
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  a,
+  button,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  @media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+  }
+
+  /* Consistent keyboard focus ring using Alpenglow twilight/coral */
+  :focus-visible {
+    outline: 2px solid var(--twilight);
+    outline-offset: 3px;
+  }
+
+  .surface-predawn :focus-visible,
+  [data-dark-surface="true"] :focus-visible {
+    outline-color: var(--coral);
+  }
+}
+
+/* ==========================================================================
+   Sky-arc Fixed Backdrop (zero child nodes -> zero style-recalc cascade)
+   ========================================================================== */
+.sky-arc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--sky-top, var(--snow)) 0%,
+    var(--sky-mid, var(--snow)) 48%,
+    var(--sky-bottom, var(--snow)) 100%
+  );
+  transform: translateZ(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-arc-backdrop {
+    --sky-top: #f5f8fc !important;
+    --sky-mid: #f5f8fc !important;
+    --sky-bottom: #f5f8fc !important;
+    --sky-star-alpha: 0 !important;
+    background: var(--snow) !important;
+  }
+}
+
+/* ==========================================================================
+   Typography Utilities (Instrument Serif >= 1.75rem / 2.5rem only, never fake-bold)
+   ========================================================================== */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+.type-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8.5vw, 8rem);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.type-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.5vw, 5rem);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.type-section {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.4vw, 3.85rem);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.type-h3-serif {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.type-lead {
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+.prose-measure {
+  max-width: 65ch;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* One italic emphasis phrase per headline inside @layer components so Tailwind text utilities win cleanly */
+@layer components {
+  .editorial-accent {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-synthesis: none;
+    color: var(--coral-ink);
+  }
+
+  .surface-predawn .editorial-accent,
+  [data-dark-surface="true"] .editorial-accent {
+    color: var(--gold);
+  }
+}
+
+/* ==========================================================================
+   Surface, Frosted Glass & 3% SVG Grain Utilities
+   ========================================================================== */
+.surface-predawn {
+  position: relative;
+  background-color: var(--predawn);
+  color: var(--paper);
+}
+
+.surface-predawn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.surface-predawn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glass-alpenglow {
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    var(--shadow-md);
+}
+
+.glass-snow {
+  background-color: rgba(245, 248, 252, 0.84);
+  border: 1px solid rgba(217, 227, 242, 0.92);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    var(--shadow-sm);
+}
+
+.card-snow {
+  background-color: var(--paper);
+  border: 1px solid var(--haze);
+  border-radius: var(--radius-md);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    var(--shadow-sm);
+  transition:
+    transform 0.45s var(--ease-out-expo),
+    box-shadow 0.45s var(--ease-out-expo),
+    border-color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-snow-hover:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      var(--shadow-md);
+    border-color: rgba(43, 74, 143, 0.28);
+  }
+}
+
+/* ==========================================================================
+   Layout Container, Photo System, Marquee & Editorial Helpers
+   ========================================================================== */
+.nomlyi-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .nomlyi-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nomlyi-container {
+    padding-inline: 2rem;
+  }
+}
+
+@layer components {
+  .nomlyi-photo-frame {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--haze);
+  }
+
+  .nomlyi-photo-frame > img {
+    transition: transform 0.75s var(--ease-out-expo);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .nomlyi-photo-frame > img,
+  .nomlyi-photo-frame:hover > img {
+    transform: scale(1.035);
+  }
+}
+
+.crop-arch {
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+  border-bottom-left-radius: var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+.crop-pill {
+  border-radius: var(--radius-pill);
+}
+
+.crop-tall {
+  border-radius: var(--radius-lg);
+}
+
+.press-scale {
+  transition: transform 0.16s var(--ease-out-expo);
+}
+
+.press-scale:active {
+  transform: scale(0.97);
+}
+
+.link-underline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 122, 61, 0.55);
+  text-underline-offset: 5px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.link-underline:hover {
+  text-decoration-color: var(--coral);
+}
+
+.type-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.type-meta {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.safe-bottom-bar {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.alpenglow-photo {
+  filter: contrast(1.03) saturate(1.05);
+  transition: transform 0.75s var(--ease-out-expo);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Marquee Loop (seamless infinite strip, pauses on hover, accessible under reduced-motion) */
+@keyframes nomlyi-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes nomlyi-marquee-scroll-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-nomlyi-marquee,
+.animate-nomlyi-marquee-slow,
+.animate-nomlyi-marquee-ltr {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: nomlyi-marquee-scroll 22s linear infinite;
+}
+
+.animate-nomlyi-marquee-slow {
+  animation-duration: 46s;
+}
+
+.animate-nomlyi-marquee-ltr {
+  animation: nomlyi-marquee-scroll-ltr 46s linear infinite;
+}
+
+.animate-nomlyi-marquee:hover,
+.animate-nomlyi-marquee:focus-within,
+.animate-nomlyi-marquee-slow:hover,
+.animate-nomlyi-marquee-slow:focus-within,
+.animate-nomlyi-marquee-ltr:hover,
+.animate-nomlyi-marquee-ltr:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-nomlyi-marquee,
+  .animate-nomlyi-marquee-slow,
+  .animate-nomlyi-marquee-ltr {
+    animation-duration: 65s;
+  }
+}
+
+/* Keyframes strictly on compositor-safe properties */
+@keyframes nomlyi-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.nomlyi-star {
+  animation: nomlyi-twinkle var(--star-dur, 4.5s) ease-in-out var(--star-delay, 0s) infinite;
+}
+
+@keyframes nomlyi-stamp-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.96;
+  }
+}
+
+.nomlyi-stamp-in {
+  animation: nomlyi-stamp-in 0.28s var(--ease-out-expo) forwards;
+}
+
+@keyframes nomlyi-pond-ripple {
+  0% {
+    opacity: 0.34;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+.nomlyi-pond-ripple {
+  animation: nomlyi-pond-ripple 1.4s var(--ease-out-expo) forwards;
+}
+
+@keyframes nomlyi-pour-wave {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-180px, 0, 0);
+  }
+}
+
+.animate-pour-wave {
+  animation: nomlyi-pour-wave 6.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pour-wave {
+    animation: none;
+  }
+}
+
+.wrap-anywhere {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nomlyi-star {
+    animation: none !important;
+    opacity: 0.4 !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

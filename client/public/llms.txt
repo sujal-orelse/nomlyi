@@ -1,0 +1,50 @@
+# Nomlyi, Intentional Living
+
+> Premium coliving stays, high-speed coworking desks, specialty cafés and open-air wellness in Dharamshala, Himachal Pradesh — live, work and belong in the mountains for days to months across Patedor (Naddi), Bhagsu and Lower Dharamkot Road.
+
+## Core Facts
+- Brand: Nomlyi, Intentional Living ("Live, work &amp; belong in the mountains")
+- Region: Dharamshala Hills, Himachal Pradesh, India (beginning in Himachal, growing across India)
+- Footprint: 3 current hill locations and 10+ partner spaces
+- Founder: Jayant Mishra
+- Booking Model: Personal and enquiry-based. No automated instant checkouts. Your host confirms availability, inclusions and pricing before you book.
+- Contact Email: info@nomlyi.com
+- Contact Phone: +91 95998 01900
+- Official Social Profiles: Coming soon (no active external social links are published yet)
+
+## Hill Locations in Dharamshala
+- **Patedor (Satovari Road, Naddi, 1,980 m)**: Coliving stays, coworking desks, seasonal kitchen & café, and open-air terrace wellness overlooking the Dhauladhar ridge.
+- **Bhagsu (Bhagsunag, Dharamshala Hills, 1,770 m)**: Coliving rooms, daylight work tables, and walkable neighbourhood café evenings near waterfall trails.
+- **Lower Dharamkot Road (Dharamkot Road, Bhagsu, 1,820 m)**: Daylight coworking café with solid deodar tables, dependable connectivity, single-estate coffee, and drop-in passes.
+
+## Ways to Visit (Hours to Months)
+- **A few hours**: Café day passes, quiet call corners, and deep-work sessions.
+- **A few days**: Short resets, long-weekend workations, and guided sessions in the hills.
+- **A few weeks**: Structured 2 to 6 week remote work chapters and small team offsites (4 to 24 people).
+- **A few months**: Guided 4 to 12 week sabbaticals combining rooms, workspaces, shared meals, and community rhythm.
+
+## Nomlyi One (Private Journal & Wellness Reflection)
+Nomlyi One tracks personal engagement across four pillars: Move, Focus, Explore, and Connect. Free activities count equally; spending does not.
+**Disclaimer**: Participation, not a medical assessment. Your wellness score reflects how you engage across movement, focus, exploration and connection.
+
+## Key Pages
+- `/` — Home overview of Nomlyi in the Dharamshala hills
+- `/spaces` — Filterable overview of Patedor, Bhagsu, Lower Dharamkot Road, and 10+ partner spaces
+- `/spaces/patedor` — Patedor (Naddi) coliving, coworking, café & wellness details
+- `/spaces/bhagsu` — Bhagsu house coliving, coworking & café details
+- `/spaces/lower-dharamkot` — Lower Dharamkot Road coworking café & day-pass details
+- `/stays` — Short breaks, weekly coliving stays, and multi-month options
+- `/work` — Mountain coworking desks, call corners, and connectivity passes
+- `/wellness` — Open-air yoga, sound baths, breathwork, and partner Ayurveda
+- `/cafes` — Neighbourhood cafés, hours, and sourdough & single-estate pours
+- `/experiences` — Kangra Valley field notes across Dharamkot, Bhagsu, McLeod Ganj, Bir-Billing, and Palampur
+- `/events` — Shared dinners, dawn ridge walks, and gatherings this month
+- `/teams` — Mountain team offsites, workations, workshops, and leadership retreats (4 to 24 people)
+- `/sabbaticals` — Extended 4 to 12 week hillside sabbatical planning
+- `/destinations` — Dharamshala hills hub and 10+ partner spaces across India
+- `/nomi` — Guided interactive visit planner that prepares a host note
+- `/one` — Nomlyi One private journal and live participation dial
+- `/community` — Shared tables, morning walks, and community circles
+- `/about` — Story of Nomlyi, founder Jayant Mishra, and leadership circle
+- `/partners` — Space and hospitality partnerships (including MOCA models)
+- `/contact` — Direct host enquiry form
